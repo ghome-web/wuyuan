@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>江西上饶 · 婺源及周边 2天1晚旅行攻略</title>
+<style>
+  /* ===== Reset & Base ===== */
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{font-size:16px;scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:#1a1a1a;
+    background:#fdfdfc;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ===== Variables ===== */
+  :root{
+    --ink:#1a1a1a;
+    --ink-light:#6b6b6b;
+    --ink-muted:#999;
+    --paper:#fdfdfc;
+    --paper-off:#f5f4f0;
+    --border:#e8e6e0;
+    --accent-1:#1a3a5c;
+    --accent-2:#2d6a4f;
+    --accent-3:#bc6c25;
+    --accent-4:#9b2226;
+    --accent-5:#5c4a7a;
+    --tag-bg:#efeeea;
+    --note-bg:#fef9ed;
+    --note-border:#e6c860;
+    --tip-bg:#edf5fc;
+    --tip-border:#6ba3d6;
+    --warn-bg:#fdf0f0;
+    --warn-border:#d47474;
+  }
+
+  .acc-1{color:var(--accent-1)}
+  .acc-2{color:var(--accent-2)}
+  .acc-3{color:var(--accent-3)}
+  .acc-4{color:var(--accent-4)}
+  .acc-5{color:var(--accent-5)}
+
+  /* ===== Typography ===== */
+  h1{font-size:clamp(2.4rem,5vw,4rem);font-weight:900;letter-spacing:-.02em;line-height:1.1}
+  h2{font-size:clamp(1.5rem,2.8vw,2rem);font-weight:800;letter-spacing:-.01em}
+  h3{font-size:1.15rem;font-weight:700}
+  .text-lg{font-size:1.2rem;color:var(--ink-light);line-height:1.8}
+  .text-sm{font-size:.82rem;color:var(--ink-muted)}
+  .text-xs{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+
+  /* ===== Layout ===== */
+  .container{max-width:1100px;margin:0 auto;padding:0 2rem}
+  .section{padding:6rem 0}
+  .section--tight{padding:3rem 0}
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:100vh;display:flex;align-items:center;
+    position:relative;overflow:hidden;
+    background:#1a1a1a;
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;z-index:0;
+    background:url('hero-bg.jpg') center/cover no-repeat;
+    opacity:.55;
+  }
+  .hero::after{
+    content:'';position:absolute;inset:0;z-index:1;
+    background:linear-gradient(135deg,rgba(26,26,46,.65) 0%,rgba(15,30,30,.35) 50%,rgba(26,26,46,.55) 100%);
+  }
+  .hero .container{position:relative;z-index:2}
+  .hero__overline{
+    display:inline-block;font-size:.72rem;font-weight:700;
+    letter-spacing:.18em;color:rgba(255,255,255,.7);
+    border-bottom:2px solid rgba(255,255,255,.5);
+    padding-bottom:.3rem;margin-bottom:2rem;
+  }
+  .hero__title{margin-bottom:1.2rem;max-width:700px;color:#fff}
+  .hero__title em{font-style:normal;color:#f0c060}
+  .hero__sub{font-size:1.1rem;color:rgba(255,255,255,.7);margin-bottom:3rem;max-width:500px}
+  .hero__stats{display:flex;gap:2.5rem;flex-wrap:wrap}
+  .hero__stat{text-align:center}
+  .hero__stat-num{font-size:1.8rem;font-weight:900;color:#f0c060;line-height:1}
+  .hero__stat-label{font-size:.75rem;color:rgba(255,255,255,.6);margin-top:.3rem}
+
+  /* ===== Section Header ===== */
+  .sec-head{text-align:center;max-width:600px;margin:0 auto 4rem}
+  .sec-head__kicker{
+    display:inline-block;font-size:.7rem;font-weight:700;
+    letter-spacing:.15em;color:var(--ink-muted);
+    border:1px solid var(--border);border-radius:100px;
+    padding:.35rem 1.2rem;margin-bottom:1rem;
+    text-transform:uppercase;
+  }
+  .sec-head__title{margin-bottom:.6rem}
+  .sec-head__desc{color:var(--ink-light);font-size:.95rem}
+
+  /* ===== Divider ===== */
+  .divider{height:1px;background:var(--border);margin:6rem 0}
+
+  /* ===== ROUTE CARDS (Cover-style) ===== */
+  .route-list{display:flex;flex-direction:column;gap:1.2rem}
+
+  .route-cover{
+    display:grid;grid-template-columns:180px 1fr;
+    background:var(--paper-off);border-radius:4px;
+    cursor:pointer;overflow:hidden;
+    transition:transform .25s,box-shadow .25s;
+    position:relative;
+    border-left:5px solid var(--border);
+  }
+  .route-cover:hover{transform:translateX(6px);box-shadow:0 8px 30px rgba(0,0,0,.08)}
+  .route-cover--1{border-left-color:var(--accent-1)}
+  .route-cover--2{border-left-color:var(--accent-2)}
+  .route-cover--3{border-left-color:var(--accent-3)}
+  .route-cover--4{border-left-color:var(--accent-4)}
+  .route-cover--5{border-left-color:var(--accent-5)}
+
+  .route-cover__num{
+    display:flex;align-items:center;justify-content:center;
+    font-size:3rem;font-weight:900;color:rgba(0,0,0,.06);
+    letter-spacing:-.04em;user-select:none;
+  }
+  .route-cover__body{padding:1.8rem 1.5rem;display:flex;flex-direction:column;justify-content:center}
+  .route-cover__title{font-size:1.3rem;font-weight:800;margin-bottom:.25rem}
+  .route-cover__tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.5rem}
+  .route-cover__tag{
+    font-size:.68rem;font-weight:600;padding:.15rem .6rem;
+    background:var(--tag-bg);border-radius:100px;color:var(--ink-light);
+  }
+  .route-cover__desc{font-size:.85rem;color:var(--ink-muted);line-height:1.6}
+  .route-cover__arrow{
+    position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);
+    font-size:1.4rem;color:var(--border);
+    transition:transform .25s,color .25s;
+  }
+  .route-cover:hover .route-cover__arrow{transform:translateY(-50%) translateX(4px);color:var(--ink-muted)}
+
+  @media(max-width:600px){
+    .route-cover{grid-template-columns:60px 1fr}
+    .route-cover__num{font-size:1.8rem}
+    .route-cover__body{padding:1.2rem 1rem}
+    .route-cover__arrow{right:.8rem}
+  }
+
+  /* ===== DETAIL OVERLAY ===== */
+  .overlay{
+    position:fixed;inset:0;z-index:1000;
+    background:rgba(0,0,0,.6);
+    display:flex;align-items:flex-start;justify-content:center;
+    opacity:0;pointer-events:none;
+    transition:opacity .3s;
+    overflow-y:auto;padding:2rem;
+  }
+  .overlay.active{opacity:1;pointer-events:auto}
+
+  .detail{
+    background:var(--paper);width:100%;max-width:850px;
+    margin:2rem auto;position:relative;
+    box-shadow:0 30px 80px rgba(0,0,0,.2);
+    animation:fadeUp .35s ease;
+  }
+  @keyframes fadeUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+  .detail__bar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:1rem 2rem;border-bottom:1px solid var(--border);
+    position:sticky;top:0;background:var(--paper);z-index:5;
+  }
+  .detail__bar-title{font-weight:700;font-size:.9rem}
+  .detail__close{
+    width:36px;height:36px;border-radius:50%;
+    background:var(--paper-off);border:none;
+    font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    transition:background .2s;color:var(--ink);
+  }
+  .detail__close:hover{background:var(--border)}
+
+  /* Detail cover strip */
+  .detail__cover{
+    position:relative;height:260px;overflow:hidden;
+    display:flex;align-items:flex-end;
+  }
+  .detail__cover::before{
+    content:'';position:absolute;inset:0;z-index:0;
+    background:var(--cover-bg) center/cover no-repeat;
+  }
+  .detail__cover::after{
+    content:'';position:absolute;inset:0;z-index:1;
+    background:linear-gradient(to top,rgba(0,0,0,.7) 0%,rgba(0,0,0,.1) 60%,rgba(0,0,0,.25) 100%);
+  }
+  .detail__cover-content{
+    position:relative;z-index:2;padding:2rem;
+    width:100%;
+  }
+  .detail__cover-num{font-size:.68rem;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.65);margin-bottom:.4rem}
+  .detail__cover-title{font-size:clamp(1.5rem,2.8vw,2rem);font-weight:900;color:#fff;margin-bottom:.5rem}
+  .detail__cover-meta{display:flex;gap:1.5rem;flex-wrap:wrap;font-size:.78rem;color:rgba(255,255,255,.7)}
+  .detail__cover-meta span{display:inline-flex;align-items:center;gap:.3rem}
+  @media(max-width:640px){.detail__cover{height:200px}.detail__cover-content{padding:1.2rem}}
+
+  .detail__body{padding:0 2rem 3rem}
+
+  /* ===== DAY BLOCK ===== */
+  .day{margin-top:2.5rem}
+  .day__label{
+    display:inline-block;font-size:.72rem;font-weight:700;
+    letter-spacing:.1em;color:var(--ink);background:var(--paper-off);
+    padding:.4rem 1rem;border-radius:100px;margin-bottom:1.2rem;
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline{position:relative;padding-left:2.5rem}
+  .timeline::before{
+    content:'';position:absolute;left:8px;top:4px;bottom:4px;
+    width:1.5px;background:var(--border);
+  }
+  .tl-item{position:relative;margin-bottom:1.8rem}
+  .tl-item:last-child{margin-bottom:0}
+  .tl-item::before{
+    content:'';position:absolute;left:-2.5rem;top:6px;
+    width:10px;height:10px;border-radius:50%;
+    background:var(--paper);border:2px solid var(--ink);
+    z-index:1;
+  }
+  .tl-item--highlight::before{background:var(--accent-3);border-color:var(--accent-3)}
+
+  .tl-row{display:flex;gap:1rem;align-items:flex-start}
+  .tl-time{
+    flex-shrink:0;width:110px;
+    font-size:.7rem;font-weight:700;letter-spacing:.06em;
+    color:var(--ink-muted);padding-top:1px;
+  }
+  .tl-card{
+    flex:1;background:var(--paper-off);padding:1rem 1.2rem;
+    border-radius:4px;position:relative;
+  }
+  .tl-card__title{font-size:.88rem;font-weight:700;margin-bottom:.15rem}
+  .tl-card__desc{font-size:.82rem;color:var(--ink-light);line-height:1.6}
+
+  /* ===== NOTE BOXES ===== */
+  .note{
+    margin:1.2rem 0;padding:1rem 1.3rem;
+    border-radius:0 4px 4px 0;border-left:4px solid;
+    font-size:.82rem;line-height:1.7;
+  }
+  .note--suggest{background:var(--note-bg);border-color:var(--note-border);color:#7a6320}
+  .note--suggest::before{content:'💡 旅行建议';display:block;font-weight:700;margin-bottom:.35rem;font-size:.75rem}
+  .note--tip{background:var(--tip-bg);border-color:var(--tip-border);color:#2a5670}
+  .note--tip::before{content:'📝 备注';display:block;font-weight:700;margin-bottom:.35rem;font-size:.75rem}
+  .note--warn{background:var(--warn-bg);border-color:var(--warn-border);color:#702a2a}
+  .note--warn::before{content:'⚠️ 注意';display:block;font-weight:700;margin-bottom:.35rem;font-size:.75rem}
+
+  /* Side annotation */
+  .side-note{
+    margin-top:2rem;padding:1.3rem;
+    background:var(--paper-off);font-size:.82rem;color:var(--ink-light);
+    border-radius:4px;
+  }
+  .side-note strong{display:block;margin-bottom:.4rem;color:var(--ink)}
+
+  /* ===== COMPARE TABLE ===== */
+  .compare-wrap{overflow-x:auto}
+  .compare{
+    width:100%;border-collapse:collapse;font-size:.85rem;
+  }
+  .compare thead th{
+    text-align:left;padding:.8rem 1rem;
+    font-size:.7rem;font-weight:700;letter-spacing:.08em;
+    color:var(--ink-muted);border-bottom:2px solid var(--ink);
+  }
+  .compare tbody td{
+    padding:.75rem 1rem;border-bottom:1px solid var(--border);
+    vertical-align:top;
+  }
+  .compare tbody tr:hover td{background:var(--paper-off)}
+  .compare .stars{letter-spacing:2px;color:var(--accent-3)}
+
+  /* ===== TIPS CARDS ===== */
+  .tips-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:1rem;
+  }
+  .tip-card{
+    background:var(--paper-off);padding:1.8rem;
+    border-radius:4px;
+    transition:transform .2s;
+  }
+  .tip-card:hover{transform:translateY(-3px)}
+  .tip-card__icon{font-size:1.8rem;margin-bottom:.8rem}
+  .tip-card__title{font-size:.95rem;font-weight:700;margin-bottom:.5rem}
+  .tip-card__text{font-size:.82rem;color:var(--ink-light);line-height:1.7}
+
+  /* ===== PILL NAV ===== */
+  .pill-nav{
+    display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;
+    margin-bottom:3rem;
+  }
+  .pill-nav__btn{
+    font-size:.78rem;font-weight:600;padding:.5rem 1.2rem;
+    border-radius:100px;border:1px solid var(--border);
+    background:transparent;cursor:pointer;
+    transition:all .2s;color:var(--ink-light);
+    font-family:inherit;
+  }
+  .pill-nav__btn:hover{border-color:var(--ink);color:var(--ink)}
+  .pill-nav__btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  /* ===== FOOTER ===== */
+  .footer{
+    text-align:center;padding:3rem 2rem;
+    font-size:.78rem;color:var(--ink-muted);
+    border-top:1px solid var(--border);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:640px){
+    .container{padding:0 1rem}
+    .section{padding:3.5rem 0}
+    .hero{min-height:auto;padding:5rem 0}
+    .hero::before{display:none}
+    .hero__stats{gap:1.5rem}
+    .tl-row{flex-direction:column;gap:.3rem}
+    .tl-time{width:auto}
+    .detail__bar{padding:1rem}
+    .detail__cover{height:180px}
+    .detail__body{padding:0 1rem 2rem}
+    .timeline{padding-left:1.8rem}
+    .tl-item::before{left:-1.8rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== HERO ==================== -->
+<header class="hero">
+  <div class="container">
+    <span class="hero__overline">江西 · 上饶</span>
+    <h1 class="hero__title">婺源及周边<em>2天1晚</em><br>旅行攻略</h1>
+    <p class="hero__sub">五条精选路线，从徽派古村到仙侠悬崖，从道教仙山到原野秘境。小而精，慢而深。</p>
+    <div class="hero__stats">
+      <div class="hero__stat">
+        <div class="hero__stat-num">5</div>
+        <div class="hero__stat-label">精选路线</div>
+      </div>
+      <div class="hero__stat">
+        <div class="hero__stat-num">2</div>
+        <div class="hero__stat-label">天纯游玩</div>
+      </div>
+      <div class="hero__stat">
+        <div class="hero__stat-num">7.11–12</div>
+        <div class="hero__stat-label">出行日期</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== ROUTES ==================== -->
+<section class="section" id="routes">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-head__kicker">五条精选路线</span>
+      <h2 class="sec-head__title">选择你的旅行方式</h2>
+      <p class="sec-head__desc">每一条路线都围绕"小而精"设计，节奏舒适，拒绝特种兵式赶路。点击任一卡片查看完整行程。</p>
+    </div>
+
+    <!-- Pill filters -->
+    <div class="pill-nav" id="pillNav"></div>
+
+    <!-- Route list -->
+    <div class="route-list" id="routeList"></div>
+  </div>
+</section>
+
+<!-- ==================== COMPARE ==================== -->
+<div class="divider container" style="margin:0 auto"></div>
+<section class="section" id="compare">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-head__kicker">对比速览</span>
+      <h2 class="sec-head__title">五条路线横向对比</h2>
+      <p class="sec-head__desc">快速定位最适合你的那条路线</p>
+    </div>
+    <div class="compare-wrap">
+      <table class="compare" id="compareTable"></table>
+    </div>
+    <div class="note note--suggest" style="max-width:800px;margin:2rem auto 0">
+      以上路线均已剔除往返大交通时间，7月11日早上开始游玩，7月12日中午结束。请根据你最终抵达的地点（婺源站 / 上饶站 / 景区门口）选择对应路线。
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TIPS ==================== -->
+<div class="divider container" style="margin:0 auto"></div>
+<section class="section" id="tips">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-head__kicker">出行锦囊</span>
+      <h2 class="sec-head__title">通用旅行小贴士</h2>
+    </div>
+    <div class="tips-grid" id="tipsGrid"></div>
+  </div>
+</section>
+
+<!-- ==================== DETAIL OVERLAY ==================== -->
+<div class="overlay" id="overlay"><div class="detail" id="detail"></div></div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <p>江西上饶 · 婺源及周边 2天1晚旅行路线汇总</p>
+  <p style="margin-top:.3rem">祝旅途愉快！</p>
+</footer>
+
+<script>
+// ========================= DATA =========================
+const ROUTES = [
+  {
+    id:'huangling', num:'路线一', title:'篁岭深度休闲游', color:'acc-1', bg:'route-huangling.jpg',
+    tags:['摄影爱好者','徽派文化','初次到访'],
+    desc:'晒秋景观、徽派建筑、日夜双重光影。入住景区晒秋美宿，独享清晨无人时光。',
+    intensity:2, transport:'无特殊要求', highlight:'晨景与夜景完美组合',
+    arrive:'婺源站 → 篁岭景区（索道上山）',
+    days:[
+      {
+        label:'7月11日（周六）',
+        items:[
+          {time:'09:00–11:00',title:'索道上山，入住晒秋美宿',desc:'乘索道上山，入住晒秋美宿，稍作休整后漫步天街，感受清晨氛围。',hl:false},
+          {time:'11:00–12:30',title:'天街食府 · 徽派午餐',desc:'在天街食府品尝徽派午餐——推荐糊豆腐、粉蒸肉。',hl:false},
+          {time:'13:00–15:00',title:'花溪水街 & 晒工坊',desc:'游览花溪水街，探访五桂堂、晒工坊，近距离观赏晒秋。',hl:false},
+          {time:'15:00–17:00',title:'摄影吧 · 观景台',desc:'前往摄影吧和观景台等待光线变化，体验怪屋的错觉。',hl:false},
+          {time:'17:30–19:00',title:'非遗表演',desc:'晚餐后欣赏徽剧、傩舞等非遗表演。',hl:false},
+          {time:'19:00–21:00',title:'夜游古村 · 晒秋夜景',desc:'夜游古村，拍摄万家灯火下的晒秋夜景。',hl:true},
+        ],
+        note:'篁岭的夜景极为出片，建议带上三脚架或稳定器。晒秋美宿数量有限，务必提前一周以上预订。',
+        noteType:'suggest'
+      },
+      {
+        label:'7月12日（周日）',
+        items:[
+          {time:'06:30–08:30',title:'晨光中的晒秋观景台',desc:'早起精华时段！趁大批游客未至，独享晨光中的晒秋观景台。',hl:true},
+          {time:'08:30–09:30',title:'垒心桥（玻璃栈道）',desc:'早餐后走过垒心桥，俯瞰梯田村落。',hl:false},
+          {time:'09:30–11:00',title:'杜鹃园 / 石门峡',desc:'游览杜鹃园，或探访石门峡（免费接驳车可达，人少景美）。',hl:false},
+          {time:'11:00–11:30',title:'退房 · 索道下山',desc:'退房，乘索道下山，准备中午离开。',hl:false},
+        ],
+        note:'早上的晒秋观景台是全天的黄金时刻，光线柔和、游客稀少，千万不要错过！',
+        noteType:'suggest'
+      }
+    ],
+    sideNote:'【住宿建议】务必住景区内的晒秋美宿，体验日夜精华。山上早晚温差大，建议带一件薄外套。'
+  },
+  {
+    id:'wangxian', num:'路线二', title:'望仙谷仙侠体验游', color:'acc-2', bg:'route-wangxian.jpg',
+    tags:['年轻人','视觉震撼','新奇体验'],
+    desc:'悬崖古村夜景、飞瀑流泉、沉浸式表演。国内独有的悬崖灯火奇观，仙侠世界照进现实。',
+    intensity:2, transport:'无特殊要求', highlight:'国内独有的悬崖灯火',
+    arrive:'上饶站 → 望仙谷景区',
+    days:[
+      {
+        label:'7月11日（周六）',
+        items:[
+          {time:'09:00–11:30',title:'入谷 · 青云桥 & 作坊街',desc:'进入望仙谷，入住景区内或门口民宿，游览青云桥、作坊街。',hl:false},
+          {time:'11:30–13:00',title:'铅山烫粉 · 灯盏粿',desc:'在景区内品尝铅山烫粉、灯盏粿等小吃。',hl:false},
+          {time:'13:00–16:00',title:'白鹤崖栈道 · 飞瀑流泉',desc:'沿白鹤崖栈道漫步，欣赏飞瀑流泉，在溪边玩水纳凉。',hl:false},
+          {time:'16:00–17:30',title:'悬崖餐厅 · 等待日落',desc:'在最佳观景位（如悬崖餐厅附近）休息，等待日落。',hl:false},
+          {time:'17:30–19:00',title:'夜景餐厅晚餐',desc:'晚餐时间，建议选择能看夜景的餐厅。',hl:false},
+          {time:'19:00–21:00',title:'悬崖万家灯火',desc:'核心体验！欣赏悬崖上的万家灯火，观看龙灯巡游、篝火晚会或傩戏。',hl:true},
+          {time:'21:00–22:00',title:'夜游古镇',desc:'夜游古镇，拍摄夜景大片。',hl:false},
+        ],
+        note:'白鹤崖栈道是望仙谷的精华路段，下午光线最好，建议穿防滑鞋。溪边可以赤脚玩水，带一双凉鞋会很方便。',
+        noteType:'suggest'
+      },
+      {
+        label:'7月12日（周日）',
+        items:[
+          {time:'08:00–10:00',title:'晨间峡谷 · 观音瀑',desc:'上午可再次游览白天的峡谷风光，或去观音瀑感受清凉。',hl:false},
+          {time:'10:00–11:30',title:'手工坊体验',desc:'逛逛手工坊，体验制陶或木雕；或在溪边咖啡厅发呆。',hl:false},
+          {time:'11:30–12:00',title:'收拾行李离开',desc:'收拾行李，准备中午离开。',hl:false},
+        ],
+        note:'望仙谷早晨人少，悬崖栈道晨雾很美，值得早起再走一圈。',
+        noteType:'suggest'
+      }
+    ],
+    sideNote:'【摄影建议】悬崖夜景的最佳拍摄点在悬崖餐厅和观景平台，建议19:30前后就位。景区内民宿数量有限，需提前预订。'
+  },
+  {
+    id:'gexian', num:'路线三', title:'葛仙村国风度假游', color:'acc-3', bg:'route-gexian.jpg',
+    tags:['家庭出游','汉服爱好者','互动体验'],
+    desc:'千灯夜景、NPC互动、道教名山。沉浸式国风度假氛围，穿上汉服穿越千年。',
+    intensity:2, transport:'无特殊要求', highlight:'沉浸式国风度假氛围',
+    arrive:'上饶站 → 葛仙村度假区',
+    days:[
+      {
+        label:'7月11日（周六）',
+        items:[
+          {time:'09:00–11:00',title:'入村 · 灵宝仙街租汉服',desc:'进入葛仙村，入住景区酒店，在灵宝仙街租一套汉服。',hl:false},
+          {time:'11:00–12:30',title:'仙街小吃',desc:'在仙街品尝铅山烫粉、灯盏粿等特色小吃。',hl:false},
+          {time:'12:30–15:00',title:'NPC互动 · 众妙阁',desc:'与NPC互动（投壶、对诗、射箭），赢取"银票"；参观众妙阁。',hl:true},
+          {time:'15:00–17:00',title:'缆车上葛仙山祈福',desc:'乘缆车上葛仙山祈福许愿，俯瞰全景（往返约2小时）。',hl:false},
+          {time:'17:00–18:30',title:'道家养生宴',desc:'晚餐，推荐道家养生宴。',hl:false},
+          {time:'18:30–21:00',title:'千灯夜景 · 灯光秀',desc:'核心体验！欣赏千灯夜景，观看众妙阁灯光秀和水幕电影。',hl:true},
+          {time:'21:00–22:00',title:'夜游仙街',desc:'夜游仙街，在灯笼下散步拍照。',hl:false},
+        ],
+        note:'汉服租赁建议选择景区官方的店铺，款式多且卫生有保障。NPC互动是葛仙村的特色，多参与游戏可以获得更多"银票"。',
+        noteType:'suggest'
+      },
+      {
+        label:'7月12日（周日）',
+        items:[
+          {time:'08:00–10:00',title:'晨间太极 · 仙街漫步',desc:'清晨再游仙街，或参加晨间太极体验活动。',hl:false},
+          {time:'10:00–11:30',title:'洗心池 · 茶馆品茗',desc:'可去洗心池漫步，或在茶馆品茶发呆。',hl:false},
+          {time:'11:30–12:00',title:'退房离开',desc:'退房，准备中午离开。',hl:false},
+        ],
+        note:'晨间太极活动通常免费参加，适合全家一起体验，感受道家文化。',
+        noteType:'suggest'
+      }
+    ],
+    sideNote:'【家庭提示】葛仙村对老人和儿童非常友好，景区内道路平坦，推婴儿车无障碍。千灯亮灯时间约18:30，建议提前占好拍照位置。'
+  },
+  {
+    id:'sanqing', num:'路线四', title:'三清山自然奇观游', color:'acc-4', bg:'route-sanqing.jpg',
+    tags:['登山爱好者','自然风光','体力较好'],
+    desc:'花岗岩峰林、云海日出、高空栈道。世界级自然遗产，时间紧凑但不留遗憾。',
+    intensity:4, transport:'无特殊要求', highlight:'世界级花岗岩景观',
+    arrive:'上饶站 → 三清山金沙索道',
+    days:[
+      {
+        label:'7月11日（周六）',
+        items:[
+          {time:'09:00–11:30',title:'金沙索道上山',desc:'从金沙索道上山，乘缆车抵达山上。',hl:false},
+          {time:'11:30–13:00',title:'午餐',desc:'午餐——建议自带干粮，或山上简餐。',hl:false},
+          {time:'13:00–16:30',title:'南清园 · 巨蟒出山',desc:'游览精华景区南清园，欣赏巨蟒出山、东方女神等奇峰。',hl:true},
+          {time:'16:30–18:30',title:'西海岸栈道 · 日落',desc:'漫步西海岸栈道，在悬崖绝壁上看日落云海。',hl:true},
+          {time:'19:00后',title:'山上酒店 · 观星',desc:'入住山上酒店，晚上观星。',hl:false},
+        ],
+        note:'山上餐饮价格较高且选择有限，建议自带一些干粮和零食。西海岸栈道风力较大，注意保暖。',
+        noteType:'warn'
+      },
+      {
+        label:'7月12日（周日）',
+        items:[
+          {time:'05:00–07:00',title:'玉台日出云海',desc:'早起看日出！前往玉台观日出云海。',hl:true},
+          {time:'07:00–09:00',title:'阳光海岸 · 三清宫',desc:'探索阳光海岸或三清宫（道教古建筑群）。',hl:false},
+          {time:'09:00–11:00',title:'万寿园 · 补拍南清园',desc:'游览万寿园或补拍南清园遗漏景点。',hl:false},
+          {time:'11:00–11:30',title:'索道下山',desc:'乘索道下山，准备中午离开。',hl:false},
+        ],
+        note:'日出约5:30左右，需提前30分钟到达玉台占位。山上早晨气温约15℃，务必带一件薄外套或冲锋衣。',
+        noteType:'warn'
+      }
+    ],
+    sideNote:'⚠️ 此路线体力消耗较大，需提前预订山上住宿（如女神宾馆、日上山庄）。必备：舒适登山鞋、薄外套、手电筒（看日出用）、充电宝。'
+  },
+  {
+    id:'north', num:'路线五', title:'婺源北线秘境之旅', color:'acc-5', bg:'route-north.jpg',
+    tags:['自驾/包车','人文摄影','寻求清净'],
+    desc:'原生态徽派古村、板凳桥、宋代廊桥、峡谷溯溪。人少景美，真正避世。',
+    intensity:3, transport:'需包车/自驾', highlight:'人少景美，真正避世',
+    arrive:'婺源站 → 租车或包车（必须！景点分散）',
+    days:[
+      {
+        label:'7月11日（周六）',
+        items:[
+          {time:'09:00–11:00',title:'思溪延村 · 明清古建',desc:'从婺源县城出发，前往思溪延村，欣赏明清古建群。',hl:false},
+          {time:'11:00–12:30',title:'农家乐午餐',desc:'在村中农家乐午餐——土鸡、荷包红鲤鱼。',hl:false},
+          {time:'13:00–15:00',title:'漳村 · 百米板凳桥',desc:'前往漳村，走在百米板凳桥上，感受宁静河畔风光。',hl:true},
+          {time:'15:00–17:00',title:'大鄣山卧龙谷溯溪',desc:'驱车前往大鄣山卧龙谷，在峡谷瀑布间溯溪纳凉（比市区低5–6℃）。',hl:false},
+          {time:'17:30后',title:'清华镇入住',desc:'前往清华镇入住，晚上可在镇上散步。',hl:false},
+        ],
+        note:'北线景点分散，包车是最佳选择。建议提前联系当地司机，一天包车费约300–400元。卧龙谷溯溪需穿透气速干的衣物和防滑凉鞋。',
+        noteType:'suggest'
+      },
+      {
+        label:'7月12日（周日）',
+        items:[
+          {time:'08:00–10:00',title:'宋代廊桥 · 彩虹桥',desc:'上午游览宋代廊桥彩虹桥，可在桥下溪边泡脚发呆。',hl:true},
+          {time:'10:00–11:30',title:'察关村 → 虹关村',desc:'沿察关村（古桥牧歌）→ 虹关村（千年古樟）一线游览。',hl:false},
+          {time:'11:30–12:00',title:'结束游览',desc:'结束游览，准备从清华镇或返回县城离开。',hl:false},
+        ],
+        note:'彩虹桥下的溪水清澈见底，适合泡脚纳凉。虹关村的千年古樟是绝佳的拍照点，建议上午光线好的时候去。',
+        noteType:'suggest'
+      }
+    ],
+    sideNote:'【交通提示】北线景点之间没有公共交通，必须租车或包车。建议从婺源站出站后直接联系包车师傅，或在携程/飞猪提前预订包车服务。'
+  }
+];
+
+const TIPS = [
+  {icon:'🏨',title:'住宿建议',text:'篁岭务必住景区内晒秋美宿；望仙谷/葛仙村住景区内或门口民宿；三清山住山上酒店（女神宾馆、日上山庄）；北线住清华镇或思溪延村附近。'},
+  {icon:'🍜',title:'美食推荐',text:'婺源：糊豆腐、粉蒸肉、清明粿、荷包红鲤鱼、汽糕。上饶：铅山烫粉、灯盏粿、弋阳年糕。天街食府和农家乐是品尝地道徽菜的好去处。'},
+  {icon:'🌤️',title:'天气与装备',text:'7月山区均温约20–25℃，早晚凉爽，白天需防晒。必备：遮阳帽、墨镜、防晒霜、驱蚊液、防滑凉鞋。三清山需备薄外套和舒适登山鞋。'},
+  {icon:'🎫',title:'门票与预约',text:'热门景区（篁岭、望仙谷、三清山）建议提前在网上购票，节省排队时间。北线古村多为单独售票，可现场购买。暑期旺季建议提前3–5天购票。'}
+];
+
+// ========================= RENDER =========================
+function star(n){ return '★'.repeat(n)+'☆'.repeat(5-n) }
+
+// Pill nav
+const pillNav = document.getElementById('pillNav');
+const ALL_LABEL = '全部路线';
+pillNav.innerHTML = `<button class="pill-nav__btn active" data-filter="all">${ALL_LABEL}</button>` +
+  ROUTES.map(r=>`<button class="pill-nav__btn" data-filter="${r.id}">${r.num} · ${r.title}</button>`).join('');
+
+// Route list
+const routeList = document.getElementById('routeList');
+
+function renderRoutes(filter){
+  const filtered = filter==='all' ? ROUTES : ROUTES.filter(r=>r.id===filter);
+  routeList.innerHTML = filtered.map((r,i)=>{
+    const idx = ROUTES.indexOf(r);
+    return `
+    <div class="route-cover route-cover--${idx+1}" onclick="openDetail(${idx})">
+      <div class="route-cover__num">0${idx+1}</div>
+      <div class="route-cover__body">
+        <div class="route-cover__title ${r.color}">${r.num} · ${r.title}</div>
+        <div class="route-cover__tags">${r.tags.map(t=>`<span class="route-cover__tag">${t}</span>`).join('')}</div>
+        <div class="route-cover__desc">${r.desc}</div>
+      </div>
+      <span class="route-cover__arrow">→</span>
+    </div>`;
+  }).join('');
+}
+
+renderRoutes('all');
+
+// Pill filter events
+pillNav.querySelectorAll('.pill-nav__btn').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    pillNav.querySelectorAll('.pill-nav__btn').forEach(b=>b.classList.remove('active'));
+    this.classList.add('active');
+    renderRoutes(this.dataset.filter);
+  });
+});
+
+// Compare table
+document.getElementById('compareTable').innerHTML = `
+<thead><tr><th>路线</th><th>核心体验</th><th>强度</th><th>交通</th><th>最佳亮点</th></tr></thead>
+<tbody>${ROUTES.map(r=>`
+  <tr>
+    <td><strong>${r.title.replace(/游$/,'')}</strong></td>
+    <td>${r.desc.split('。')[0]}</td>
+    <td class="stars">${star(r.intensity)}</td>
+    <td>${r.transport}</td>
+    <td>${r.highlight}</td>
+  </tr>
+`).join('')}</tbody>`;
+
+// Tips
+document.getElementById('tipsGrid').innerHTML = TIPS.map(t=>`
+  <div class="tip-card">
+    <div class="tip-card__icon">${t.icon}</div>
+    <div class="tip-card__title">${t.title}</div>
+    <div class="tip-card__text">${t.text}</div>
+  </div>
+`).join('');
+
+// ========================= DETAIL OVERLAY =========================
+const overlay = document.getElementById('overlay');
+const detail = document.getElementById('detail');
+
+function openDetail(idx){
+  const r = ROUTES[idx];
+  const noteClass = {suggest:'note--suggest',tip:'note--tip',warn:'note--warn'};
+
+  let html = `
+    <div class="detail__bar">
+      <span class="detail__bar-title">${r.num} · ${r.title}</span>
+      <button class="detail__close" onclick="closeDetail()">✕</button>
+    </div>
+    <div class="detail__cover" style="--cover-bg:url('${r.bg}')">
+      <div class="detail__cover-content">
+        <div class="detail__cover-num">${r.num}</div>
+        <div class="detail__cover-title">${r.title}</div>
+        <div class="detail__cover-meta">
+          <span>🚩 ${r.arrive}</span>
+          <span>👥 ${r.tags.join(' · ')}</span>
+          <span>⭐ ${r.highlight}</span>
+        </div>
+      </div>
+    </div>
+    <div class="detail__body">
+  `;
+
+  r.days.forEach(d=>{
+    html += `<div class="day"><div class="day__label">${d.label}</div>`;
+    if(d.note){
+      html += `<div class="note ${noteClass[d.noteType]||'note--tip'}">${d.note}</div>`;
+    }
+    html += `<div class="timeline">`;
+    d.items.forEach(it=>{
+      html += `
+        <div class="tl-item ${it.hl?'tl-item--highlight':''}">
+          <div class="tl-row">
+            <div class="tl-time">${it.time}</div>
+            <div class="tl-card">
+              <div class="tl-card__title">${it.title}</div>
+              <div class="tl-card__desc">${it.desc}</div>
+            </div>
+          </div>
+        </div>`;
+    });
+    html += `</div></div>`;
+  });
+
+  if(r.sideNote){
+    html += `<div class="side-note"><strong>📌 出行提示</strong>${r.sideNote}</div>`;
+  }
+
+  html += `</div>`;
+  detail.innerHTML = html;
+  overlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+  overlay.scrollTop = 0;
+}
+
+function closeDetail(){
+  overlay.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+overlay.addEventListener('click',function(e){if(e.target===overlay)closeDetail()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDetail()});
+</script>
+
+</body>
+</html>
